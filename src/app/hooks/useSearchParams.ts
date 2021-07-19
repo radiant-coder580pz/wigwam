@@ -1,9 +1,12 @@
 import { useCallback, useMemo } from "react";
-import { navigate, useLocation } from "woozie";
+import { navigate, useLocation, HistoryAction } from "woozie";
 
 type SetValues<T> = React.Dispatch<React.SetStateAction<T[]>>;
 
-export function useSearchParams<T = any>(key: string): [T[], SetValues<T>] {
+export function useSearchParams<T = any>(
+  key: string,
+  action?: HistoryAction.Push | HistoryAction.Replace
+): [T[], SetValues<T>] {
   const { search } = useLocation();
 
   const values = useMemo(
@@ -22,9 +25,9 @@ export function useSearchParams<T = any>(key: string): [T[], SetValues<T>] {
           usp.append(key, JSON.stringify(value));
         }
         return { ...lctn, search: usp.toString() };
-      });
+      }, action);
     },
-    [key]
+    [key, action]
   );
 
   return [values, setValues];
