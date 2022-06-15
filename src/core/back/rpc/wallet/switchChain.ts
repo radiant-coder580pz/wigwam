@@ -14,7 +14,7 @@ export async function requestSwitchChain(
 ) {
   validatePermission(source);
 
-  let chainId;
+  let chainId: number;
   try {
     chainId = parseInt(params[0].chainId);
     assert(!isNaN(chainId));
@@ -32,9 +32,8 @@ export async function requestSwitchChain(
 
   const origin = getPageOrigin(source);
 
-  const newChainId = chainId; // deceive typescript >_<
   await repo.permissions.where({ origin }).modify((perm) => {
-    perm.chainId = newChainId;
+    perm.chainId = chainId;
   });
 
   rpcReply({ result: null });
