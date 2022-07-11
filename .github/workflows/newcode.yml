@@ -39,7 +39,7 @@ jobs:
         run: yarn test
 
       - name: Create app build
-        run: yarn build:chrome && yarn build:firefox
+        run: yarn build:chrome & yarn build:firefox
 
       - name: Export app build
         uses: actions/upload-artifact@v3
