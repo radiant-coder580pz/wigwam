@@ -9,23 +9,17 @@ import { RouteExecutionStatus } from '../../stores/routes/types';
 import {  useRouteExecution } from '../../hooks';
 
 export const TransactionHistoryItem: React.FC<{
-  route: Route | null;
+  route: Route;
   status: RouteExecutionStatus | null,
   routeId?: string,
 }> = ({ route, status, routeId = null }) => {
   const { i18n } = useTranslation();
   const navigate = useNavigate();
 
-  if (routeId && !route && !status) {
-    const { route: activeRoute, status: activeStatus } = useRouteExecution({
-      routeId,
-      executeInBackground: true,
-    });
-    if (activeRoute && activeStatus) {
-      route = activeRoute
-      status = activeStatus
-    }
-  }
+  // const { route: activeRoute, status: activeStatus } = useRouteExecution({
+  //   routeId,
+  //   executeInBackground: true,
+  // });
 
   const handleClick = () => {
     if (route) {
@@ -57,6 +51,23 @@ export const TransactionHistoryItem: React.FC<{
           )
       }
     }
+
+    const formatDate = (date: any) => {
+      return new Intl.DateTimeFormat(i18n.language, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      }).format(date);
+    };
+  
+    const formatTime = (date: any) => {
+      return new Intl.DateTimeFormat(i18n.language, {
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: true,
+      }).format(date);
+    };
+
     return (
       <Card 
         onClick={handleClick}
@@ -73,16 +84,12 @@ export const TransactionHistoryItem: React.FC<{
           px={2}
         >
           <div style={{display: 'flex'}}>
-            <Typography fontSize={12}>
-              {new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(
-                startedAt,
-              )} /&nbsp;
-            </Typography>
-            <Typography fontSize={12}>
-              {new Intl.DateTimeFormat(i18n.language, {
-                timeStyle: 'short',
-              }).format(startedAt)}
-            </Typography>
+          <Typography fontSize={10} color="#fff">
+            {formatDate(startedAt)} /&nbsp;
+          </Typography>
+          <Typography fontSize={10} color="#fff">
+            {formatTime(startedAt)}
+          </Typography>
           </div>
           {
             getTxStatus(status)
@@ -90,8 +97,8 @@ export const TransactionHistoryItem: React.FC<{
         </Box>
         <Box py={1}>
           <Token token={fromToken} px={2} pt={1} connected/>
-          <TokenDivider />
-          <Token token={toToken} px={2} pt={0.5} pb={1} />
+          {/* <TokenDivider /> */}
+          <Token token={toToken} px={2} pb={1} sx={{marginTop: '16px'}} />
         </Box>
       </Card>
     );
